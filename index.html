@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio dental - Tu Salud Bucal Prioridad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+       
+        :root {
+            --color-primary: #87CEEB; 
+            --color-secondary: #008CBA; 
+            --color-light: #F0F0F0; 
+            --color-white: #ffffff; 
+            --color-mint: #98FB98; 
+            --color-dark: #343a40; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--color-dark);
+    background: var(--gradient-main);
+    min-height: 100vh;
+    scroll-behavior: smooth; 
+
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--color-primary);
+            font-size: 1.8rem;
+        }
+        
+        
+        .nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav ul li {
+            margin-left: 20px;
+        }
+
+        .nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .nav ul li a:hover, .nav ul li a.btn-cita {
+            color: var(--color-primary);
+        }
+
+        .btn-cita {
+            background-color: var(--color-mint); 
+            color: var(--color-dark) !important; 
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cita:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white) !important;
+        }
+
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-secondary);
+            border-color: var(--color-secondary);
+        }
+
+        
+        .hero {
+    background: linear-gradient(135deg, var(--color-mint), var(--color-primary));
+    color: var(--color-dark);
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden; 
+}
+
+        .hero .container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: left;
+            gap: 40px;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        
+        @keyframes pulse-rotate {
+            0% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+            50% { transform: scale(1.05) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+        }
+
+        .tooth-animation {
+            width: 150px;
+            height: 150px;
+            background-color: var(--color-white);
+            border-radius: 50%;
+            position: relative;
+            animation: pulse-rotate 4s infinite ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tooth-animation::before {
+            content: "\f567"; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 60px;
+            color: var(--color-primary);
+        }
+        
+        .section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--color-secondary);
+        }
+
+        
+        .services {
+            background-color: var(--color-white);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .service-item {
+            padding: 30px;
+            background: var(--color-light); 
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-item i {
+            font-size: 3rem;
+            color: var(--color-mint); 
+            margin-bottom: 15px;
+        }
+
+        .service-item h4 {
+            margin-bottom: 10px;
+            color: var(--color-secondary);
+        }
+
+        
+       .gallery {
+    background: linear-gradient(135deg, #eaf7f4, #ffffff);
+    padding: 80px 0;
+}
+
+.gallery .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.gallery h3 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 60px;
+    color: #1f3d3a;
+}
+
+.gallery-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 70px;
+}
+
+.gallery-row:nth-child(even) {
+    direction: rtl;
+}
+
+.gallery-row:nth-child(even) .gallery-text {
+    direction: ltr;
+}
+
+.gallery-image {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transition: transform 0.5s ease;
+}
+
+.gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-image:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-text {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    animation: fadeUp 1s ease both;
+}
+
+.gallery-text h4 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #2a7f73;
+}
+
+.gallery-text p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.gallery-text a {
+    display: inline-block;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #2a7f73, #3fb9a7);
+    color: #fff;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-text a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+        /* ===== SECCIÓN DE VIDEOS PROFESIONAL ===== */
+
+.videos {
+    background: linear-gradient(135deg, #ffffff, #eaf7f4);
+    padding: 80px 0;
+}
+
+.videos .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.videos h3 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 60px;
+    color: #1f3d3a;
+}
+
+.video-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 70px;
+}
+
+.video-row:nth-child(even) {
+    direction: rtl;
+}
+
+.video-row:nth-child(even) .video-text {
+    direction: ltr;
+}
+
+.video-box {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transition: transform 0.5s ease;
+}
+
+.video-box iframe {
+    width: 100%;
+    height: 260px;
+    border: none;
+}
+
+
+.video-box:hover {
+    transform: scale(1.03);
+}
+
+.video-text {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    animation: fadeUp 1s ease both;
+}
+
+.video-text h4 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #2a7f73;
+}
+
+.video-text p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.video-text span {
+    display: inline-block;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #2a7f73, #3fb9a7);
+    color: #fff;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+       .btn-conocelos {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #2a7f73, #3fb9a7);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 40px;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-conocelos:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.3);
+}
+
+        
+        .appointment-form {
+            background-color: var(--color-white);
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background: var(--color-light); 
+            border-radius: 10px;
+            text-align: left;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .booking-form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--color-dark);
+        }
+         .map-responsive { overflow:hidden; padding-bottom:30%; position:relative; height:0; margin-top: 20px; }
+        .map-responsive iframe { left:0; top:0; height:100%; width:100%; position:absolute; border-radius: 10px; }
+
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .booking-form input:focus,
+        .booking-form select:focus,
+        .booking-form textarea:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+
+        .booking-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .booking-form button.btn-primary {
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .disclaimer {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-align: center;
+        }
+        
+    
+        #success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: var(--color-mint);
+            color: var(--color-dark);
+            border-radius: 5px;
+            font-weight: bold;
+            border: 2px solid var(--color-primary);
+        }
+
+        
+        .footer {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; 
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--color-white);
+            font-size: 1.2rem;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--color-primary);
+        }
+
+        
+        .footer-links a {
+            color: var(--color-light);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+            }
+            .nav ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav ul li {
+                margin: 5px 10px;
+            }
+            .hero .container {
+                flex-direction: column-reverse; 
+                text-align: center;
+            }
+            .hero-content {
+                margin-top: 20px;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .footer .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"><i class="fas fa-tooth"></i> Consultorio Dental </h1>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#citas" class="btn-cita">Pedir Cita</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Cuidado Dental de Clase Mundial en un Ambiente Relajante.</h2>
+                <p>Tecnología avanzada y un equipo de expertos dedicados a tu sonrisa.</p>
+                <a href="soli.html" class="btn btn-primary">¡Agenda tu Cita Hoy!</a>
+            </div>
+            <div class="tooth-animation"></div>
+        </div>
+    </section>
+
+    <section id="servicios" class="section services">
+        <div class="container">
+            <h3>Nuestros Servicios</h3>
+            <div class="service-grid">
+                <div class="service-item">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <h4>Odontología General</h4>
+                    <p>Revisiones, limpiezas y empastes para mantener tu boca sana.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-tooth"></i>
+                    <h4>Estética Dental</h4>
+                    <p>Blanqueamiento, carillas y diseño de sonrisa para la belleza.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-hospital-user"></i>
+                    <h4>Ortodoncia</h4>
+                    <p>Tratamientos con brackets y alineadores invisibles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <style>
+/* ===== GALERÍA INFORMATIVA PROFESIONAL ===== */
+
+.gallery {
+    background: linear-gradient(135deg, #eaf7f4, #ffffff);
+    padding: 80px 0;
+}
+
+.gallery .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.gallery h3 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 60px;
+    color: #1f3d3a;
+}
+
+.gallery-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 70px;
+}
+
+.gallery-row:nth-child(even) {
+    direction: rtl;
+}
+
+.gallery-row:nth-child(even) .gallery-text {
+    direction: ltr;
+}
+
+.gallery-image {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transition: transform 0.5s ease;
+}
+
+.gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-image:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-text {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    animation: fadeUp 1s ease both;
+}
+
+.gallery-text h4 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #2a7f73;
+}
+
+.gallery-text p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.gallery-text a {
+    display: inline-block;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #2a7f73, #3fb9a7);
+    color: #fff;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-text a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<section id="galeria" class="section gallery">
+    <div class="container">
+        <h3>Galería de Casos y Clínica</h3>
+
+        <!-- BLOQUE 1 -->
+        <div class="gallery-row">
+            <div class="gallery-image">
+                <img src="1.jpg" alt="Recepción Moderna de la clínica">
+            </div>
+            <div class="gallery-text">
+                <h4>Recepción Moderna</h4>
+                <p>
+                    Nuestra recepción está diseñada para brindar comodidad,
+                    confianza y una experiencia agradable desde el primer
+                    momento en que llegas a la clínica.
+                </p>
+                <a href="https://mx.indeed.com/q-recepcionista-de-clinica-l-coacalco,-m%C3%A9x.-empleos.html" target="_blank">
+                    Ver más
+                </a>
+            </div>
+        </div>
+
+        <!-- BLOQUE 2 -->
+        <div class="gallery-row">
+            <div class="gallery-image">
+                <img src="2.jpg" alt="Tecnología de Rayos X en consultorio">
+            </div>
+            <div class="gallery-text">
+                <h4>Tecnología de Rayos X</h4>
+                <p>
+                    Contamos con equipos de diagnóstico avanzados que permiten
+                    obtener imágenes precisas para tratamientos seguros y efectivos.
+                </p>
+                <a href="https://medlineplus.gov/spanish/xrays.html" target="_blank">
+                    Conocer tecnología
+                </a>
+            </div>
+        </div>
+
+        <!-- BLOQUE 3 -->
+        <div class="gallery-row">
+            <div class="gallery-image">
+                <img src="3.jpg" alt="Resultados estéticos dentales">
+            </div>
+            <div class="gallery-text">
+                <h4>Resultados Estéticos</h4>
+                <p>
+                    Nuestros tratamientos estéticos están enfocados en lograr
+                    sonrisas naturales, armónicas y funcionales.
+                </p>
+                <a href="https://www.quironsalud.com/es/comunicacion/actualidad/seis-tratamientos-esteticos-resultados-inmediatos-lucir-bie" target="_blank">
+                    Ver tratamientos
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <section id="videos" class="section videos">
+    <div class="container">
+        <h3>Conoce nuestro trabajo</h3>
+
+        <!-- VIDEO 1 -->
+        <div class="video-row">
+            <div class="video-box">
+               <iframe
+    src="https://www.youtube-nocookie.com/embed/2H5n8C6p6nA"
+    title="Cuidado Dental Profesional"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+            </div>
+            <div class="video-text">
+                <h4>Cuidado Dental Profesional</h4>
+                <p>
+                    Conoce cómo realizamos procedimientos dentales con altos
+                    estándares de higiene, tecnología moderna y atención personalizada.
+                </p>
+                <span>Atención especializada</span>
+            </div>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <div class="video-row">
+            <div class="video-box">
+                <iframe
+    src="https://www.youtube-nocookie.com/embed/2H5n8C6p6nA"
+    title="Higiene Bucal y Prevención"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+            </div>
+            <div class="video-text">
+                <h4>Higiene Bucal y Prevención</h4>
+                <p>
+                    Aprende la importancia del cuidado diario de la boca
+                    y cómo prevenir enfermedades dentales con hábitos adecuados.
+                </p>
+                <span>Prevención y salud</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+            
+
+                    </div>
+    </section>
+
+    <section id="citas" class="section appointment-form">
+        <div class="container">
+            <h3>Solicita tu Cita de Valoración</h3>
+            <form class="booking-form" id="citaForm" action="#" method="POST">
+                <label for="nombre">Nombre Completo:</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="email">Correo Electrónico:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" required>
+
+                <label for="servicio">Servicio de Interés:</label>
+                <select id="servicio" name="servicio" required>
+                    <option value="">Selecciona un servicio</option>
+                    <option value="limpieza">Limpieza y Revisión General</option>
+                    <option value="blanqueamiento">Blanqueamiento Dental</option>
+                    <option value="ortodoncia">Consulta de Ortodoncia</option>
+                    <option value="emergencia">Emergencia Dental</option>
+                </select>
+
+                <label for="fecha">Fecha Preferida:</label>
+                <input type="date" id="fecha" name="fecha" required>
+                
+                <label for="hora">Hora Preferida:</label>
+                <input type="time" id="hora" name="hora" required>
+
+                <label for="comentarios">Comentarios / Síntomas breves:</label>
+                <textarea id="comentarios" name="comentarios"></textarea>
+                
+                <button type="submit" class="btn btn-primary">Enviar Solicitud!!</button>
+                <p class="disclaimer">Nos pondremos en contacto contigo en las próximas 24 horas para confirmar tu cita.</p>
+            </form>
+            <div id="success-message">
+                ✅ **¡Solicitud de Cita Enviada con Éxito!** Revisaremos tu información y te contactaremos en breve para confirmar.
+            </div>
+        </div>
+    </section>
+    
+    <section id="equipo" class="section services" style="background-color: var(--color-white); padding: 40px 0;">
+        <div class="container">
+            <h3 style="margin-bottom: 20px;">Nuestro Equipo Profesional</h3>
+            <p>Conoce a los expertos que harán brillar tu sonrisa.</p>
+            <a href="conocelos.html" target="_blank" class="btn-conocelos">
+                
+    Conócelos
+</a>
+
+        </div>
+    </section>
+
+    <section id="contacto" class="section gallery" style="background-color: var(--color-light); padding: 40px 0;">
+        <div class="container">
+            <h3>Información de Contacto</h3>
+            <p>Teléfono: **(555) 123-4567** | Dirección: Calle Ficticia #123, Ciudad.</p>
+            <div class="map-responsive">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.480287108928!2d-99.165182!3d19.42702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI1JzM3LjMiTiA5OcKwMDknNTQuNyJX!5e0!3m2!1ses!2smx!4v1625612345678!5m2!1ses!2smx" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Clínica Dental Sonrisa Perfecta. Todos los derechos reservados.</p>
+            
+            <div class="footer-links">
+                 <a href="https://ejemplo.com/politica-privacidad" target="_blank">Política de Privacidad</a>
+                 <a href="https://ejemplo.com/dr-sonrisa-perfecta" target="_blank">Página del Dr. Ficticio</a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/17pJCf8RZT/"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/kike_elzombie09?igsh=M3czamVxYTFnN3dt"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/elonmusk"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        
+        const citaForm = document.getElementById('citaForm');
+        const successMessage = document.getElementById('success-message');
+
+        
+        citaForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            citaForm.style.display = 'none';
+            
+            successMessage.style.display = 'block';
+            
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+
+        });
+    </script>
+    
+</body>
+</html> 

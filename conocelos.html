@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Equipo | Sonrisa Perfecta</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-primary: #87CEEB;
+            --color-secondary: #008CBA;
+            --color-light: #F0F0F0;
+            --color-white: #ffffff;
+            --color-mint: #98FB98;
+            --color-dark: #343a40;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+       body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #eaf7f4, #ffffff);
+    color: var(--color-dark);
+    letter-spacing: 0.3px;
+}
+
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* ===== HEADER (IGUAL AL ORIGINAL) ===== */
+        .header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--color-primary);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i { margin-right: 10px; }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav ul li {
+            margin-left: 20px;
+        }
+
+       .nav ul li a {
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    color: var(--color-dark);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+
+        .nav ul li a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* ===== SECCIÓN EQUIPO ===== */
+        .team {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .team h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #1f3d3a;
+        }
+
+        .team p {
+            max-width: 700px;
+            margin: auto;
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: fadeUp 1s ease both;
+        }
+
+        .team-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+        }
+
+        .team-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 25px;
+            text-align: left;
+        }
+
+        .team-info h3 {
+            color: #2a7f73;
+            margin-bottom: 5px;
+        }
+
+        .team-info span {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .team-info p {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        /* ===== TIPOGRAFÍA ESTILIZADA ===== */
+
+h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.8px;
+}
+
+.team h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.team-info h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.team-info span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.team-info p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #555;
+}
+.btn {
+    display: inline-block;
+    padding: 14px 38px;
+    background: var(--color-secondary);
+    color: var(--color-white);
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+  .btn i {
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: #006f94;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.18);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== FOOTER (IGUAL AL ORIGINAL) ===== */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: white;
+            margin: 0 10px;
+            font-size: 22px;
+        }
+
+        footer p {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <a href="#" class="logo"><i class="fas fa-tooth"></i> Sonrisa Perfecta S.A.</a>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#">Nuestro Equipo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="team">
+    <div class="container">
+        <h1>Nuestro Equipo Dental</h1>
+        <p>Contamos con especialistas altamente capacitados, comprometidos con la salud y estética de tu sonrisa.</p>
+
+        <div class="team-grid">
+
+            <div class="team-card">
+                <img src="den1.jpg">
+                <div class="team-info">
+                    <h3>Dra. Laura Hernández</h3>
+                    <span>Edad: 22 años</span>
+                    <p>Odontóloga general con más de 12 años de experiencia en atención integral y prevención dental.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="car.jpg">
+                <div class="team-info">
+                    <h3>Dr. Carlos Mendoza</h3>
+                    <span>Edad: 42 años</span>
+                    <p>Especialista en ortodoncia y diseño de sonrisa, egresado de la UNAM.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="mp.jpg">
+                <div class="team-info">
+                    <h3>Dra. Mariana López</h3>
+                    <span>Edad: 35 años</span>
+                    <p>Especialista en odontología estética y rehabilitación oral avanzada.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="ale.jpg">
+                <div class="team-info">
+                    <h3>Dr. Alejandro Ruiz</h3>
+                    <span>Edad: 45 años</span>
+                    <p>Cirujano dentista con amplia experiencia en implantes dentales y cirugía oral.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="53.jpg">
+                <div class="team-info">
+                    <h3>Dra. Sofía Castillo</h3>
+                    <span>Edad: 53 años</span>
+                    <p>Especialista en odontopediatría, enfocada en atención infantil y preventiva.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <img src="rt.jpg">
+                <div class="team-info">
+                    <h3>Dr. Ricardo Torres</h3>
+                    <span>Edad: 50 años</span>
+                    <p>Experto en prótesis dental y rehabilitación funcional con más de 25 años de experiencia.</p>
+                </div>
+            </div>
+        <a href="index.html" class="btn">
+            <i class="fas fa-arrow-left"></i> Volver al inicio
+        </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2024 Sonrisa Perfecta S.A. | Todos los derechos reservados.</p>
+        <div>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>Sitio hospedado en servidor gratuito de pruebas.</p>
+    </div>
+</footer>
+
+</body>
+</html>
